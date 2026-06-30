@@ -1,0 +1,924 @@
+{
+    "name": "Integration Gmail",
+    "flow": [
+        {
+            "id": 28,
+            "module": "typeform:WatchResponses",
+            "version": 2,
+            "parameters": {
+                "__IMTCONN__": 9672557,
+                "limit": 10,
+                "formId": "k4Gi8IZK",
+                "completed": true,
+                "query": "",
+                "fields": []
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "My Typeform connection",
+                            "data": {
+                                "scoped": "true",
+                                "connection": "typeform2"
+                            }
+                        },
+                        "formId": {
+                            "label": "New form"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:typeform2",
+                        "label": "Connection",
+                        "required": true
+                    },
+                    {
+                        "name": "limit",
+                        "type": "uinteger",
+                        "label": "Limit",
+                        "required": true
+                    },
+                    {
+                        "name": "formId",
+                        "type": "select",
+                        "label": "Form ID",
+                        "required": true
+                    },
+                    {
+                        "name": "completed",
+                        "type": "boolean",
+                        "label": "Completed"
+                    },
+                    {
+                        "name": "query",
+                        "type": "text",
+                        "label": "Query"
+                    },
+                    {
+                        "name": "fields",
+                        "type": "array",
+                        "label": "Fields",
+                        "spec": {
+                            "type": "select",
+                            "options": [],
+                            "required": true,
+                            "name": "value",
+                            "dynamic": true
+                        }
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "landing_id",
+                        "type": "text",
+                        "label": "Landing ID"
+                    },
+                    {
+                        "name": "token",
+                        "type": "text",
+                        "label": "Token"
+                    },
+                    {
+                        "name": "response_id",
+                        "type": "text",
+                        "label": "Response ID"
+                    },
+                    {
+                        "name": "landed_at",
+                        "type": "date",
+                        "label": "Landed at"
+                    },
+                    {
+                        "name": "submitted_at",
+                        "type": "date",
+                        "label": "Submitted at"
+                    },
+                    {
+                        "name": "metadata",
+                        "spec": [
+                            {
+                                "name": "user_agent",
+                                "type": "text",
+                                "label": "User Agent"
+                            },
+                            {
+                                "name": "platform",
+                                "type": "text",
+                                "label": "Platform"
+                            },
+                            {
+                                "name": "referer",
+                                "type": "url",
+                                "label": "Referer"
+                            },
+                            {
+                                "name": "network_id",
+                                "type": "text",
+                                "label": "Network ID"
+                            },
+                            {
+                                "name": "browser",
+                                "type": "text",
+                                "label": "Browser"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Metadata"
+                    },
+                    {
+                        "name": "answers",
+                        "spec": [
+                            {
+                                "name": "field",
+                                "spec": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "ID"
+                                    },
+                                    {
+                                        "name": "type",
+                                        "type": "text",
+                                        "label": "Type"
+                                    },
+                                    {
+                                        "name": "ref",
+                                        "type": "text",
+                                        "label": "Internal Name"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Field"
+                            },
+                            {
+                                "name": "type",
+                                "type": "text",
+                                "label": "Type"
+                            },
+                            {
+                                "name": "text",
+                                "type": "text",
+                                "label": "Text"
+                            },
+                            {
+                                "name": "email",
+                                "type": "email",
+                                "label": "Email"
+                            },
+                            {
+                                "name": "boolean",
+                                "type": "boolean",
+                                "label": "Boolean"
+                            },
+                            {
+                                "name": "number",
+                                "type": "number",
+                                "label": "Number"
+                            },
+                            {
+                                "name": "date",
+                                "type": "date",
+                                "label": "Date"
+                            },
+                            {
+                                "name": "long_text",
+                                "type": "text",
+                                "label": "Long Text"
+                            },
+                            {
+                                "name": "short_text",
+                                "type": "text",
+                                "label": "Short Text"
+                            },
+                            {
+                                "name": "file_url",
+                                "type": "url",
+                                "label": "File URL"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            },
+                            {
+                                "name": "phone_number",
+                                "type": "text",
+                                "label": "Phone Number"
+                            },
+                            {
+                                "name": "choice",
+                                "spec": [
+                                    {
+                                        "name": "label",
+                                        "type": "text",
+                                        "label": "Label"
+                                    },
+                                    {
+                                        "name": "other",
+                                        "type": "text",
+                                        "label": "Other"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Choice"
+                            },
+                            {
+                                "name": "choices",
+                                "spec": [
+                                    {
+                                        "name": "labels",
+                                        "spec": {
+                                            "type": "text"
+                                        },
+                                        "type": "array",
+                                        "label": "Labels"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Choices"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Answers"
+                    },
+                    {
+                        "name": "mappable_answers",
+                        "spec": [
+                            {
+                                "label": "... (group)",
+                                "type": "text",
+                                "name": "552a0e46-247d-4d98-8fa6-339e0ff5d673"
+                            },
+                            {
+                                "label": "First name / Parent Group: ...",
+                                "type": "text",
+                                "name": "b179a7a0-5a99-4a24-863d-6de6a5d08fe5"
+                            },
+                            {
+                                "label": "Last name / Parent Group: ...",
+                                "type": "text",
+                                "name": "6d7c16cb-2eca-4874-a4e4-42ef0c809a87"
+                            },
+                            {
+                                "label": "Phone number / Parent Group: ...",
+                                "type": "text",
+                                "name": "73b3aeb3-02e2-4c0e-bca1-cad3c8c12b08"
+                            },
+                            {
+                                "label": "Email / Parent Group: ...",
+                                "type": "email",
+                                "name": "158311ab-d2a3-4835-8d9f-9dbcf6a72df9"
+                            },
+                            {
+                                "label": "Company / Parent Group: ...",
+                                "type": "text",
+                                "name": "463ba04d-8902-4dc2-8fc3-40c6cee5541c"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Mappable Answers"
+                    },
+                    {
+                        "name": "hidden",
+                        "spec": [],
+                        "type": "collection",
+                        "label": "Hidden"
+                    },
+                    {
+                        "name": "calculated",
+                        "spec": [
+                            {
+                                "name": "score",
+                                "type": "number",
+                                "label": "Score"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Calculated"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 30,
+            "module": "activecampaign:upsertContact2024",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 9672735
+            },
+            "mapper": {
+                "email": "{{28.mappable_answers.`158311ab-d2a3-4835-8d9f-9dbcf6a72df9`}}",
+                "firstName": "{{28.mappable_answers.`b179a7a0-5a99-4a24-863d-6de6a5d08fe5`}}",
+                "lastName": "{{28.mappable_answers.`6d7c16cb-2eca-4874-a4e4-42ef0c809a87`}}",
+                "phone": "{{28.mappable_answers.`73b3aeb3-02e2-4c0e-bca1-cad3c8c12b08`}}",
+                "customFields": {
+                    "1": ""
+                }
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "My ActiveCampaign connection (admin, graciaskevinjay@gmail.com)",
+                            "data": {
+                                "scoped": "true",
+                                "connection": "activecampaign"
+                            }
+                        }
+                    },
+                    "expect": {
+                        "customFields": {
+                            "collapsed": true,
+                            "nested": {
+                                "1": {
+                                    "mode": "chose",
+                                    "collapsed": true,
+                                    "label": "Empty"
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:activecampaign",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "email",
+                        "type": "email",
+                        "label": "Email",
+                        "required": true
+                    },
+                    {
+                        "name": "firstName",
+                        "type": "text",
+                        "label": "First Name"
+                    },
+                    {
+                        "name": "lastName",
+                        "type": "text",
+                        "label": "Last Name"
+                    },
+                    {
+                        "name": "phone",
+                        "type": "text",
+                        "label": "Phone"
+                    },
+                    {
+                        "name": "customFields",
+                        "type": "collection",
+                        "label": "Custom Fields",
+                        "spec": [
+                            {
+                                "name": "1",
+                                "type": "select",
+                                "label": "Preferred Language",
+                                "validate": {
+                                    "enum": [
+                                        "af",
+                                        "sq",
+                                        "am",
+                                        "ar",
+                                        "hy",
+                                        "az",
+                                        "bn",
+                                        "bs",
+                                        "bg",
+                                        "fr-CA",
+                                        "ca",
+                                        "zh",
+                                        "zh-TW",
+                                        "hr",
+                                        "cs",
+                                        "da",
+                                        "fa-AF",
+                                        "nl",
+                                        "en",
+                                        "et",
+                                        "fi",
+                                        "fr",
+                                        "ka",
+                                        "de",
+                                        "el",
+                                        "gu",
+                                        "ht",
+                                        "ha",
+                                        "he",
+                                        "hi",
+                                        "hu",
+                                        "is",
+                                        "id",
+                                        "ga",
+                                        "it",
+                                        "ja",
+                                        "kn",
+                                        "kk",
+                                        "ko",
+                                        "lv",
+                                        "lt",
+                                        "mk",
+                                        "ms",
+                                        "ml",
+                                        "mt",
+                                        "mr",
+                                        "es-MX",
+                                        "mn",
+                                        "no",
+                                        "ps",
+                                        "fa",
+                                        "pl",
+                                        "pt-PT",
+                                        "pt",
+                                        "pa",
+                                        "ro",
+                                        "ru",
+                                        "sr",
+                                        "si",
+                                        "sk",
+                                        "sl",
+                                        "so",
+                                        "es",
+                                        "sw",
+                                        "sv",
+                                        "tl",
+                                        "ta",
+                                        "te",
+                                        "th",
+                                        "tr",
+                                        "uk",
+                                        "ur",
+                                        "uz",
+                                        "vi",
+                                        "cy"
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "cdate",
+                        "type": "date",
+                        "label": "Cdate"
+                    },
+                    {
+                        "name": "email",
+                        "type": "text",
+                        "label": "Email"
+                    },
+                    {
+                        "name": "phone",
+                        "type": "text",
+                        "label": "Phone"
+                    },
+                    {
+                        "name": "firstName",
+                        "type": "text",
+                        "label": "First Name"
+                    },
+                    {
+                        "name": "lastName",
+                        "type": "text",
+                        "label": "Last Name"
+                    },
+                    {
+                        "name": "orgid",
+                        "type": "text",
+                        "label": "Orgid"
+                    },
+                    {
+                        "name": "orgname",
+                        "type": "text",
+                        "label": "Orgname"
+                    },
+                    {
+                        "name": "segmentio_id",
+                        "type": "text",
+                        "label": "Segmentio ID"
+                    },
+                    {
+                        "name": "bounced_hard",
+                        "type": "text",
+                        "label": "Bounced Hard"
+                    },
+                    {
+                        "name": "bounced_soft",
+                        "type": "text",
+                        "label": "Bounced Soft"
+                    },
+                    {
+                        "name": "bounced_date",
+                        "type": "text",
+                        "label": "Bounced Date"
+                    },
+                    {
+                        "name": "ip",
+                        "type": "text",
+                        "label": "Ip"
+                    },
+                    {
+                        "name": "ua",
+                        "type": "text",
+                        "label": "Ua"
+                    },
+                    {
+                        "name": "hash",
+                        "type": "text",
+                        "label": "Hash"
+                    },
+                    {
+                        "name": "socialdata_lastcheck",
+                        "type": "text",
+                        "label": "Socialdata Lastcheck"
+                    },
+                    {
+                        "name": "email_local",
+                        "type": "text",
+                        "label": "Email Local"
+                    },
+                    {
+                        "name": "email_domain",
+                        "type": "text",
+                        "label": "Email Domain"
+                    },
+                    {
+                        "name": "sentcnt",
+                        "type": "text",
+                        "label": "Sentcnt"
+                    },
+                    {
+                        "name": "rating_tstamp",
+                        "type": "text",
+                        "label": "Rating Tstamp"
+                    },
+                    {
+                        "name": "gravatar",
+                        "type": "text",
+                        "label": "Gravatar"
+                    },
+                    {
+                        "name": "deleted",
+                        "type": "text",
+                        "label": "Deleted"
+                    },
+                    {
+                        "name": "anonymized",
+                        "type": "text",
+                        "label": "Anonymized"
+                    },
+                    {
+                        "name": "adate",
+                        "type": "text",
+                        "label": "Adate"
+                    },
+                    {
+                        "name": "udate",
+                        "type": "date",
+                        "label": "Udate"
+                    },
+                    {
+                        "name": "edate",
+                        "type": "date",
+                        "label": "Edate"
+                    },
+                    {
+                        "name": "deleted_at",
+                        "type": "text",
+                        "label": "Deleted At"
+                    },
+                    {
+                        "name": "created_utc_timestamp",
+                        "type": "text",
+                        "label": "Created Utc Timestamp"
+                    },
+                    {
+                        "name": "updated_utc_timestamp",
+                        "type": "text",
+                        "label": "Updated Utc Timestamp"
+                    },
+                    {
+                        "name": "created_timestamp",
+                        "type": "text",
+                        "label": "Created Timestamp"
+                    },
+                    {
+                        "name": "updated_timestamp",
+                        "type": "text",
+                        "label": "Updated Timestamp"
+                    },
+                    {
+                        "name": "created_by",
+                        "type": "text",
+                        "label": "Created By"
+                    },
+                    {
+                        "name": "updated_by",
+                        "type": "text",
+                        "label": "Updated By"
+                    },
+                    {
+                        "name": "email_empty",
+                        "type": "boolean",
+                        "label": "Email Empty"
+                    },
+                    {
+                        "name": "links",
+                        "spec": [
+                            {
+                                "name": "bounceLogs",
+                                "type": "text",
+                                "label": "Bounce Logs"
+                            },
+                            {
+                                "name": "contactAutomations",
+                                "type": "text",
+                                "label": "Contact Automations"
+                            },
+                            {
+                                "name": "contactData",
+                                "type": "text",
+                                "label": "Contact Data"
+                            },
+                            {
+                                "name": "contactGoals",
+                                "type": "text",
+                                "label": "Contact Goals"
+                            },
+                            {
+                                "name": "contactLists",
+                                "type": "text",
+                                "label": "Contact Lists"
+                            },
+                            {
+                                "name": "contactLogs",
+                                "type": "text",
+                                "label": "Contact Logs"
+                            },
+                            {
+                                "name": "contactTags",
+                                "type": "text",
+                                "label": "Contact Tags"
+                            },
+                            {
+                                "name": "contactDeals",
+                                "type": "text",
+                                "label": "Contact Deals"
+                            },
+                            {
+                                "name": "deals",
+                                "type": "text",
+                                "label": "Deals"
+                            },
+                            {
+                                "name": "fieldValues",
+                                "type": "text",
+                                "label": "Field Values"
+                            },
+                            {
+                                "name": "geoIps",
+                                "type": "text",
+                                "label": "Geo Ips"
+                            },
+                            {
+                                "name": "notes",
+                                "type": "text",
+                                "label": "Notes"
+                            },
+                            {
+                                "name": "organization",
+                                "type": "text",
+                                "label": "Organization"
+                            },
+                            {
+                                "name": "plusAppend",
+                                "type": "text",
+                                "label": "Plus Append"
+                            },
+                            {
+                                "name": "trackingLogs",
+                                "type": "text",
+                                "label": "Tracking Logs"
+                            },
+                            {
+                                "name": "scoreValues",
+                                "type": "text",
+                                "label": "Score Values"
+                            },
+                            {
+                                "name": "accountContacts",
+                                "type": "text",
+                                "label": "Account Contacts"
+                            },
+                            {
+                                "name": "automationEntryCounts",
+                                "type": "text",
+                                "label": "Automation Entry Counts"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Links"
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "organization",
+                        "type": "text",
+                        "label": "Organization"
+                    },
+                    {
+                        "name": "customFields",
+                        "type": "collection",
+                        "label": "Custom Fields",
+                        "spec": [
+                            {
+                                "name": "1",
+                                "label": "Preferred Language",
+                                "type": "text"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 50,
+            "module": "activecampaign:UpdateContactListStatus",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 9672735
+            },
+            "filter": null,
+            "mapper": {
+                "listId": "3",
+                "contactId": "{{30.id}}",
+                "status": "1"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "My ActiveCampaign connection (admin, graciaskevinjay@gmail.com)",
+                            "data": {
+                                "scoped": "true",
+                                "connection": "activecampaign"
+                            }
+                        }
+                    },
+                    "expect": {
+                        "listId": {
+                            "mode": "chose",
+                            "label": "Master Contact List"
+                        },
+                        "contactId": {
+                            "mode": "edit"
+                        },
+                        "status": {
+                            "mode": "chose",
+                            "label": "Active"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:activecampaign",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "listId",
+                        "type": "select",
+                        "label": "List ID",
+                        "required": true
+                    },
+                    {
+                        "name": "contactId",
+                        "type": "select",
+                        "label": "Contact ID",
+                        "required": true
+                    },
+                    {
+                        "name": "status",
+                        "type": "select",
+                        "label": "Status",
+                        "validate": {
+                            "enum": [
+                                "1",
+                                "2",
+                                "3"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "id": 43,
+            "module": "activecampaign:AddTagToContact",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 9672735
+            },
+            "mapper": {
+                "contactId": "{{30.id}}",
+                "tagId": "1"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "My ActiveCampaign connection (admin, graciaskevinjay@gmail.com)",
+                            "data": {
+                                "scoped": "true",
+                                "connection": "activecampaign"
+                            }
+                        }
+                    },
+                    "expect": {
+                        "contactId": {
+                            "mode": "edit"
+                        },
+                        "tagId": {
+                            "mode": "chose",
+                            "label": "trigger-welcome-email"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:activecampaign",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "contactId",
+                        "type": "select",
+                        "label": "Contact ID",
+                        "required": true
+                    },
+                    {
+                        "name": "tagId",
+                        "type": "select",
+                        "label": "Tag ID",
+                        "required": true
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "us2.make.com",
+        "notes": []
+    }
+}
